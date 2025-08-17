@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ms. Nantel's Year 1 Class</title>
+  <meta name="description" content="Welcome to Ms. Nantel's Year 1 class website—homework, schedule, newsletters, and resources all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7fbff;
+      --card: #ffffff;
+      --ink: #073b4c;
+      --accent: #06aed5; /* aqua */
+      --accent-2: #ffd166; /* sunshine */
+      --accent-3: #ef476f; /* coral */
+      --muted: #7a8b99;
+      --border: #e5eef5;
+      --success: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--ink); background: linear-gradient(180deg, var(--bg), #ffffff 60%); }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(6px);
+      background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand .logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #052b36; font-weight: 800; }
+    .brand span { font-family: "Baloo 2", cursive; font-size: 1.2rem; font-weight: 700; }
+    nav a { margin-left: 14px; text-decoration: none; color: var(--ink); font-weight: 600; padding: 8px 10px; border-radius: 10px; }
+    nav a:hover { background: var(--border); }
+    .hero { padding: 56px 0 24px; }
+    .hero .wrap { display: grid; gap: 24px; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; background: #eaf9fd; color: #035a6b; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+    h1 { font-family: "Baloo 2", cursive; font-size: clamp(1.8rem, 3.2vw + 1rem, 3rem); line-height: 1.1; margin: 10px 0 14px; }
+    p.lead { font-size: 1.05rem; color: var(--muted); margin: 0 0 18px; }
+    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 12px 30px rgba(6,174,213,0.08); }
+    .btn { display: inline-block; text-decoration: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; border: 2px solid var(--ink); color: #fff; background: var(--ink); }
+    .btn.secondary { background: transparent; color: var(--ink); border-color: var(--border); }
+    .grid { display: grid; gap: 18px; }
+    .two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    section { padding: 36px 0; }
+    h2 { font-family: "Baloo 2", cursive; font-size: 1.6rem; margin: 0 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .tag { display: inline-block; font-size: 0.8rem; background: #fff5e0; color: #835700; padding: 4px 8px; border-radius: 999px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th { font-size: 0.9rem; color: var(--muted); }
+    .note { font-size: 0.95rem; color: var(--muted); }
+    .list { margin: 0; padding-left: 18px; }
+    .list li { margin: 8px 0; }
+    .news-item { border-left: 4px solid var(--accent); padding-left: 10px; margin: 8px 0 14px; }
+    .footer { border-top: 1px solid var(--border); padding: 24px 0 40px; font-size: 0.9rem; color: var(--muted); }
+    .pill { display:inline-block; padding:5px 10px; border-radius:999px; border:1px solid var(--border); }
+    .gallery { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; }
+    .gallery div { aspect-ratio: 4/3; border-radius:12px; background: #eaf2f7; border:1px dashed var(--border); display:grid; place-items:center; color: var(--muted); }
+    .alert { background: #fff1f3; border: 1px solid #ffd5dd; color: #7a1a2c; padding: 10px 12px; border-radius: 12px; }
+    .success { background: #ecfdf5; border: 1px solid #c7f0e5; color: #0f5b4a; padding: 10px 12px; border-radius: 12px; }
+    @media (max-width: 880px){ .hero .wrap { grid-template-columns: 1fr; } .two, .three, .gallery { grid-template-columns: 1fr; } nav { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Home">
+        <div class="logo" aria-hidden="true">Y1</div>
+        <span>Ms. Nantel • Year 1</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#news">News</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#homework">Homework</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-card">
+        <div class="wrap">
+          <div>
+            <span class="chip">Welcome families! 👋</span>
+            <h1>Growing curious, kind, and confident learners.</h1>
+            <p class="lead">This is our class hub for weekly news, homework, our schedule, and helpful links. Bookmark this page and check back often!</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#news">Read this week’s news</a>
+              <a class="btn secondary" href="#newsletter">Latest newsletter</a>
+            </div>
+          </div>
+          <div class="card">
+            <h2 style="margin-top:0">At a glance</h2>
+            <div class="grid two">
+              <div>
+                <p><strong>PE Days:</strong> Monday & Thursday — please send trainers.</p>
+                <p><strong>Library:</strong> Wednesday — return books by Tuesday.</p>
+                <p><strong>Show & Tell:</strong> Friday — one small item.</p>
+              </div>
+              <div>
+                <div class="success" role="status"><strong>Reminder:</strong> Label water bottles, hats, and jumpers.</div>
+                <p class="note" style="margin-top:10px">Tip: Add this site to your phone’s Home Screen for quick access.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+        <h2>Class News</h2>
+        <div id="news-list" class="grid two"></div>
+        <p class="note">Want something featured? Email the teacher and we’ll add it here.</p>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="container">
+        <h2>Weekly Schedule</h2>
+        <div class="card">
+          <table aria-describedby="schedule-note">
+            <thead>
+              <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
+            </thead>
+            <tbody id="schedule-table">
+              <tr><td>8:15–8:45</td><td>Morning Work</td><td>Morning Work</td><td>Morning Work</td><td>Morning Work</td><td>Morning Work</td></tr>
+              <tr><td>8:45–9:30</td><td>Phonics</td><td>Phonics</td><td>Phonics</td><td>Phonics</td><td>Phonics</td></tr>
+              <tr><td>9:30–10:15</td><td>Maths</td><td>Maths</td><td>Maths</td><td>Maths</td><td>Maths</td></tr>
+              <tr><td>10:15–10:35</td><td>Break</td><td>Break</td><td>Break</td><td>Break</td><td>Break</td></tr>
+              <tr><td>10:35–11:20</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+              <tr><td>11:20–12:00</td><td>Topic</td><td>Science</td><td>PE</td><td>Art</td><td>Music</td></tr>
+              <tr><td>12:00–1:00</td><td>Lunch</td><td>Lunch</td><td>Lunch</td><td>Lunch</td><td>Lunch</td></tr>
+              <tr><td>1:00–2:00</td><td>Guided Reading</td><td>Computing</td><td>Library</td><td>PSHE</td><td>Golden Time</td></tr>
+              <tr><td>2:00–3:00</td><td>PE</td><td>Art</td><td>Science</td><td>Topic</td><td>Assembly</td></tr>
+            </tbody>
+          </table>
+          <p id="schedule-note" class="note" style="margin-top:8px">This is a sample timetable. We’ll update it if anything changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="homework">
+      <div class="container">
+        <h2>Homework</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3 style="margin-top:0">This Week</h3>
+            <ul class="list" id="homework-list">
+              <li>Reading: 10 minutes daily. Record in reading log.</li>
+              <li>Phonics: Practice Set 6 sounds (qu, ch, sh, th).</li>
+              <li>Maths: Number bonds to 10 – sheet in folders (due Friday).</li>
+            </ul>
+            <p class="note">Need a new sheet? See <a href="#resources">Resources</a>.</p>
+          </div>
+          <div class="card" id="newsletter">
+            <h3 style="margin-top:0">Latest Newsletter</h3>
+            <p><strong>August 18:</strong> Welcome to Year 1! We’re settling into routines and getting to know each other. PE days are Mondays and Thursdays. Please return forms by Wednesday.</p>
+            <a class="btn" href="#" onclick="alert('You can link a PDF newsletter here.'); return false;">Download PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <h2>Helpful Resources</h2>
+        <div class="grid three">
+          <div class="card">
+            <h3 style="margin-top:0">Reading at Home</h3>
+            <p>Tips for listening to your child read and asking questions that build understanding.</p>
+            <ul class="list">
+              <li>Look for tricky words together.</li>
+              <li>Talk about the pictures and characters.</li>
+              <li>Ask: Who, Where, What happened first?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Phonics Practice</h3>
+            <p>Review a few sounds each night. Blend sounds to read short words (e.g., <em>sh-ip</em>, <em>ch-op</em>).</p>
+            <p class="pill">RWI • Letter formation • Tricky words</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Maths at Home</h3>
+            <p>Play quick games: make 10, count objects, spot shapes in your house or on a walk.</p>
+            <p class="pill">Number bonds • Counting • Shapes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Photo Gallery</h2>
+        <div class="gallery" id="gallery">
+          <div>Photo 1</div>
+          <div>Photo 2</div>
+          <div>Photo 3</div>
+          <div>Photo 4</div>
+        </div>
+        <p class="note" style="margin-top:10px">For privacy, only share photos with permission. You can replace the boxes above with real images.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="grid two">
+          <div class="card">
+            <p><strong>Teacher:</strong> Ms. Nantel</p>
+            <p><strong>Email:</strong> <a href="mailto:ms.nantel@example.com">ms.nantel@example.com</a></p>
+            <p><strong>Best Times:</strong> 3:15–4:00 p.m. on school days</p>
+            <p class="note">For absences, please also inform the school office.</p>
+          </div>
+          <div class="card">
+            <form onsubmit="event.preventDefault(); alert('This demo form doesn\'t send—replace with your preferred form (Google Forms, etc.).');">
+              <label for="name">Your Name</label><br>
+              <input id="name" name="name" required style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; margin:6px 0 12px" />
+              <label for="msg">Message</label><br>
+              <textarea id="msg" name="message" rows="4" required style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; margin:6px 0 12px"></textarea>
+              <button class="btn" type="submit">Send</button>
+              <p class="note" style="margin-top:8px">Tip: Swap this for a Google Form to collect messages securely.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Ms. Nantel’s Year 1</strong> • © <span id="year"></span> • For classroom use only.</p>
+      <p class="note">Student privacy first: no surnames, no contact details of children, and only share photos with explicit permission.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple content you can edit below
+    const NEWS = [
+      { date: '2025-08-18', title: 'First Week Highlights', body: 'We explored classroom routines, practiced our phonics sounds, and painted self-portraits. Thank you for the prompt returns of forms!' },
+      { date: '2025-08-22', title: 'PE Kit Reminder', body: 'Please ensure trainers and a water bottle are packed for Monday and Thursday PE sessions.' }
+    ];
+
+    // Render year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Render news
+    const newsEl = document.getElementById('news-list');
+    NEWS.sort((a,b)=> b.date.localeCompare(a.date)).forEach(n => {
+      const d = new Date(n.date + 'T12:00:00');
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      const el = document.createElement('article');
+      el.className = 'news-item card';
+      el.innerHTML = `<h3 style="margin:0 0 6px">${n.title}</h3>
+        <p class="note" style="margin:0 0 8px">${d.toLocaleDateString(undefined, options)}</p>
+        <p style="margin:0">${n.body}</p>`;
+      newsEl.appendChild(el);
+    });
+
+    // Optional: quickly replace gallery placeholders with selected images
+    // Example: set your photo URLs below, or remove this block entirely.
+    const photoURLs = [
+      // 'https://your-image-1.jpg',
+      // 'https://your-image-2.jpg',
+    ];
+    if (photoURLs.length) {
+      const g = document.getElementById('gallery');
+      g.innerHTML = '';
+      photoURLs.forEach(url => {
+        const d = document.createElement('div');
+        d.style.background = `center / cover no-repeat url('${url}')`;
+        d.style.border = '1px solid var(--border)';
+        g.appendChild(d);
+      });
+    }
+  </script>
+</body>
+</html>
